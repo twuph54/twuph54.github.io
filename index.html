@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROBLOX - 注册账户</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f8ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            display: flex;
+            max-width: 1000px;
+            width: 100%;
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .left-section {
+            flex: 1;
+            background: linear-gradient(135deg, #00a2ff, #0055ff);
+            color: white;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .right-section {
+            flex: 1;
+            padding: 40px;
+        }
+        
+        .logo {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .tagline {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+        
+        .platforms {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .platform {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .platform i {
+            font-size: 16px;
+        }
+        
+        .game-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .form-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .form-subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        input:focus, select:focus {
+            border-color: #00a2ff;
+            outline: none;
+        }
+        
+        .birthday-group {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .birthday-group select {
+            flex: 1;
+        }
+        
+        .gender-group {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .gender-option {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .terms {
+            margin: 25px 0;
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+        }
+        
+        .terms a {
+            color: #00a2ff;
+            text-decoration: none;
+        }
+        
+        .terms a:hover {
+            text-decoration: underline;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background-color: #00a2ff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #0088dd;
+        }
+        
+        .error {
+            color: #ff3333;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .left-section, .right-section {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="left-section">
+            <div class="logo">ROBLOX</div>
+            <div class="tagline">注册帐户，加入游戏！</div>
+            
+            <div class="platforms">
+                <div class="platform">
+                    <i>📱</i> App Store
+                </div>
+                <div class="platform">
+                    <i>📱</i> Google Play
+                </div>
+                <div class="platform">
+                    <i>🎮</i> PlayStation
+                </div>
+                <div class="platform">
+                    <i>🎮</i> Xbox
+                </div>
+                <div class="platform">
+                    <i>👓</i> Meta Quest
+                </div>
+                <div class="platform">
+                    <i>🪟</i> Microsoft
+                </div>
+                <div class="platform">
+                    <i>📦</i> Amazon Appstore
+                </div>
+            </div>
+            
+            <div class="game-title">ULTIMATE FOOTBALL</div>
+        </div>
+        
+        <div class="right-section">
+            <h2 class="form-title">注册</h2>
+            <p class="form-subtitle">加入数百万玩家，创造和探索无限世界</p>
+            
+            <form id="registration-form">
+                <div class="form-group">
+                    <label for="birthday">生日</label>
+                    <div class="birthday-group">
+                        <select id="year" required>
+                            <option value="">年</option>
+                            <!-- 年份选项由JavaScript生成 -->
+                        </select>
+                        <select id="month" required>
+                            <option value="">月</option>
+                            <!-- 月份选项由JavaScript生成 -->
+                        </select>
+                        <select id="day" required>
+                            <option value="">日</option>
+                            <!-- 日期选项由JavaScript生成 -->
+                        </select>
+                    </div>
+                    <div class="error" id="birthday-error">请选择有效的生日</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="username">用户名</label>
+                    <input type="text" id="username" placeholder="请勿使用你的真实姓名" required>
+                    <div class="error" id="username-error">用户名至少需要3个字符</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">密码</label>
+                    <input type="password" id="password" placeholder="最少8个字符" required>
+                    <div class="error" id="password-error">密码至少需要8个字符</div>
+                </div>
+                
+                <div class="form-group">
+                    <label>性别（可选）</label>
+                    <div class="gender-group">
+                        <div class="gender-option">
+                            <input type="radio" id="male" name="gender" value="male">
+                            <label for="male">男</label>
+                        </div>
+                        <div class="gender-option">
+                            <input type="radio" id="female" name="gender" value="female">
+                            <label for="female">女</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="terms">
+                    单击注册按钮后，即表示您已同意我们的<a href="#">使用条款</a>（包括其中的仲裁条款），且您已了解当前<a href="#">隐私政策</a>。
+                </div>
+                
+                <button type="submit" class="btn">注册</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // 生成年份选项（从当前年份往前推100年）
+        const yearSelect = document.getElementById('year');
+        const currentYear = new Date().getFullYear();
+        for (let year = currentYear; year >= currentYear - 100; year--) {
+            const option = document.createElement('option');
+            option.value = year;
+            option.textContent = year;
+            yearSelect.appendChild(option);
+        }
+        
+        // 生成月份选项
+        const monthSelect = document.getElementById('month');
+        for (let month = 1; month <= 12; month++) {
+            const option = document.createElement('option');
+            option.value = month;
+            option.textContent = month;
+            monthSelect.appendChild(option);
+        }
+        
+        // 生成日期选项（初始为1-31）
+        const daySelect = document.getElementById('day');
+        function updateDays() {
+            daySelect.innerHTML = '<option value="">日</option>';
+            
+            const year = parseInt(yearSelect.value);
+            const month = parseInt(monthSelect.value);
+            
+            if (year && month) {
+                const daysInMonth = new Date(year, month, 0).getDate();
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const option = document.createElement('option');
+                    option.value = day;
+                    option.textContent = day;
+                    daySelect.appendChild(option);
+                }
+            }
+        }
+        
+        yearSelect.addEventListener('change', updateDays);
+        monthSelect.addEventListener('change', updateDays);
+        
+        // 表单验证
+        const form = document.getElementById('registration-form');
+        
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            let isValid = true;
+            
+            // 验证生日
+            const year = document.getElementById('year').value;
+            const month = document.getElementById('month').value;
+            const day = document.getElementById('day').value;
+            const birthdayError = document.getElementById('birthday-error');
+            
+            if (!year || !month || !day) {
+                birthdayError.style.display = 'block';
+                isValid = false;
+            } else {
+                birthdayError.style.display = 'none';
+            }
+            
+            // 验证用户名
+            const username = document.getElementById('username').value;
+            const usernameError = document.getElementById('username-error');
+            
+            if (username.length < 3) {
+                usernameError.style.display = 'block';
+                isValid = false;
+            } else {
+                usernameError.style.display = 'none';
+            }
+            
+            // 验证密码
+            const password = document.getElementById('password').value;
+            const passwordError = document.getElementById('password-error');
+            
+            if (password.length < 8) {
+                passwordError.style.display = 'block';
+                isValid = false;
+            } else {
+                passwordError.style.display = 'none';
+            }
+            
+            // 如果验证通过，提交表单
+            if (isValid) {
+                alert('注册成功！');
+                // 在实际应用中，这里会发送数据到服务器
+                // form.submit();
+            }
+        });
+    </script>
+</body>
+</html>
